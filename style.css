@@ -1,0 +1,56 @@
+body {
+  font-family: "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(135deg, #1d2b64, #f8cdda);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 30px 40px;
+  border-radius: 15px;
+  text-align: center;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+h1 {
+  margin-bottom: 10px;
+}
+
+.file-input {
+  display: inline-block;
+  margin: 20px 0;
+  background: #ffffff22;
+  border: 2px solid #ffffff44;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.file-input:hover {
+  background: #ffffff33;
+  border-color: #fff;
+}
+
+.file-input input[type="file"] {
+  display: none;
+}
+
+#playerContainer {
+  margin-top: 20px;
+}
+
+video, audio {
+  width: 100%;
+  border-radius: 10px;
+  outline: none;
+  display: none;
+}

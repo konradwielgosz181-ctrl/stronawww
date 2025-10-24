@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Odtwarzacz multimediów</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🎵🎬 Odtwarzacz multimediów</h1>
+    <p>Wybierz plik MP3 lub MP4 z dysku lokalnego:</p>
+    
+    <label class="file-input">
+      <input type="file" id="fileInput" accept=".mp3,.mp4">
+      <span>📂 Wybierz plik...</span>
+    </label>
+
+    <div id="playerContainer">
+      <video id="videoPlayer" controls></video>
+      <audio id="audioPlayer" controls></audio>
+    </div>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById("fileInput");
+    const videoPlayer = document.getElementById("videoPlayer");
+    const audioPlayer = document.getElementById("audioPlayer");
+    const playerContainer = document.getElementById("playerContainer");
+
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      const url = URL.createObjectURL(file);
+      const ext = file.name.split('.').pop().toLowerCase();
+
+      // Ukrywamy oba odtwarzacze
+      videoPlayer.style.display = "none";
+      audioPlayer.style.display = "none";
+
+      if (ext === "mp4") {
+        videoPlayer.src = url;
+        videoPlayer.style.display = "block";
+        videoPlayer.play();
+      } else if (ext === "mp3") {
+        audioPlayer.src = url;
+        audioPlayer.style.display = "block";
+        audioPlayer.play();
+      } else {
+        alert("Nieobsługiwany format. Wybierz plik MP3 lub MP4.");
+      }
+    });
+  </script>
+</body>
+</html>
